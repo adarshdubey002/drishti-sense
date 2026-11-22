@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+*.egg
+
+# Environments
+.env
+.venv/
+venv/
+env/
+
+# Testing / tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Outputs
+outputs/
+runs/
+artifacts/
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+
+# Data (never commit large rasters)
+data/*.tif
+data/*.tiff
+data/*.zarr
+data/chips/
+!data/sample_events/*.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Notebooks
+.ipynb_checkpoints/

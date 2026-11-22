@@ -1,0 +1,314 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "bbox": [
+        -48.4333875,
+        -22.0702705,
+        -48.4333875,
+        -22.0702705
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.4333875,
+          -22.0702705
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "eventid": 1104216,
+        "episodeid": 12,
+        "eventname": "",
+        "glide": "",
+        "name": "Flood in Brazil",
+        "description": "Flood in Brazil",
+        "htmldescription": "Green Flood in Brazil from: 01 Oct 2026 01 to: 20 Nov 2026 01.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
+        "iconoverall": null,
+        "url": {
+          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=FL&eventid=1104216&episodeid=12",
+          "report": "https://www.gdacs.org/report.aspx?eventid=1104216&episodeid=12&eventtype=FL",
+          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=FL&eventid=1104216"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": "true",
+        "country": "Brazil",
+        "fromdate": "2026-10-01T01:00:00",
+        "todate": "2026-11-20T01:00:00",
+        "datemodified": "2026-11-21T23:15:05",
+        "iso3": "BRA",
+        "source": "GLOFAS",
+        "sourceid": "5d55d876-3b60-4dd9-9875-8440a7c1ab1b",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "BR",
+            "iso3": "BRA",
+            "countryname": "Brazil"
+          }
+        ],
+        "severitydata": {
+          "severity": 0.0,
+          "severitytext": "Magnitude 0 ",
+          "severityunit": ""
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "bbox": [
+        -48.53135085609718,
+        -22.432342103159527,
+        -48.53135085609718,
+        -22.432342103159527
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -48.53135085609718,
+          -22.432342103159527
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "eventid": 1104216,
+        "episodeid": 12,
+        "eventname": "",
+        "glide": "",
+        "name": "Flood in Brazil",
+        "description": "Flood in Brazil",
+        "htmldescription": "Green Flood in Brazil from: 01 Oct 2026 01 to: 20 Nov 2026 01.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
+        "iconoverall": null,
+        "url": {
+          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=FL&eventid=1104216&episodeid=12",
+          "report": "https://www.gdacs.org/report.aspx?eventid=1104216&episodeid=12&eventtype=FL",
+          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=FL&eventid=1104216"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": "true",
+        "country": "Brazil",
+        "fromdate": "2026-10-01T01:00:00",
+        "todate": "2026-11-20T01:00:00",
+        "datemodified": "2026-11-21T23:15:05",
+        "iso3": "BRA",
+        "source": "GLOFAS",
+        "sourceid": "5d55d876-3b60-4dd9-9875-8440a7c1ab1b",
+        "polygondate": "2026-11-15T01:00:00",
+        "polygonlabel": "Affected area",
+        "affectedcountries": [
+          {
+            "iso2": "BR",
+            "iso3": "BRA",
+            "countryname": "Brazil"
+          }
+        ],
+        "severitydata": {
+          "severity": 0.0,
+          "severitytext": "Magnitude 0 ",
+          "severityunit": ""
+        },
+        "Class": "Point_Affected",
+        "iconeventlink": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
+        "iconitemlink": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png"
+      }
+    },
+    {
+      "type": "Feature",
+      "bbox": [
+        -47.68886729915232,
+        -22.498374165820966,
+        -47.68886729915232,
+        -22.498374165820966
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.68886729915232,
+          -22.498374165820966
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "eventid": 1104216,
+        "episodeid": 12,
+        "eventname": "",
+        "glide": "",
+        "name": "Flood in Brazil",
+        "description": "Flood in Brazil",
+        "htmldescription": "Green Flood in Brazil from: 01 Oct 2026 01 to: 20 Nov 2026 01.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
+        "iconoverall": null,
+        "url": {
+          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=FL&eventid=1104216&episodeid=12",
+          "report": "https://www.gdacs.org/report.aspx?eventid=1104216&episodeid=12&eventtype=FL",
+          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=FL&eventid=1104216"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": "true",
+        "country": "Brazil",
+        "fromdate": "2026-10-01T01:00:00",
+        "todate": "2026-11-20T01:00:00",
+        "datemodified": "2026-11-21T23:15:05",
+        "iso3": "BRA",
+        "source": "GLOFAS",
+        "sourceid": "5d55d876-3b60-4dd9-9875-8440a7c1ab1b",
+        "polygondate": "2026-11-15T01:00:00",
+        "polygonlabel": "Global area",
+        "affectedcountries": [
+          {
+            "iso2": "BR",
+            "iso3": "BRA",
+            "countryname": "Brazil"
+          }
+        ],
+        "severitydata": {
+          "severity": 0.0,
+          "severitytext": "Magnitude 0 ",
+          "severityunit": ""
+        },
+        "Class": "Point_Global",
+        "iconeventlink": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
+        "iconitemlink": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png"
+      }
+    },
+    {
+      "type": "Feature",
+      "bbox": [
+        97.0253024,
+        4.3685491,
+        97.0253024,
+        4.3685491
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          97.0253024,
+          4.3685491
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "eventid": 1104253,
+        "episodeid": 6,
+        "eventname": "",
+        "glide": "",
+        "name": "Flood in Indonesia",
+        "description": "Flood in Indonesia",
+        "htmldescription": "Green Flood in Indonesia from: 24 Oct 2026 01 to: 21 Nov 2026 01.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
+        "iconoverall": null,
+        "url": {
+          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=FL&eventid=1104253&episodeid=6",
+          "report": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=6&eventtype=FL",
+          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=FL&eventid=1104253"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": "true",
+        "country": "Indonesia",
+        "fromdate": "2026-10-24T01:00:00",
+        "todate": "2026-11-21T01:00:00",
+        "datemodified": "2026-11-21T23:06:47",
+        "iso3": "IDN",
+        "source": "GLOFAS",
+        "sourceid": "a49cb892-cba5-4deb-a7c4-93c51c89f14f",
+        "polygonlabel": "Centroid",
+        "Class": "Point_Centroid",
+        "affectedcountries": [
+          {
+            "iso2": "ID",
+            "iso3": "IDN",
+            "countryname": "Indonesia"
+          }
+        ],
+        "severitydata": {
+          "severity": 0.0,
+          "severitytext": "Magnitude 0 ",
+          "severityunit": ""
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "bbox": [
+        96.59161691099905,
+        3.867542200707555,
+        96.59161691099905,
+        3.867542200707555
+      ],
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          96.59161691099905,
+          3.867542200707555
+        ]
+      },
+      "properties": {
+        "eventtype": "FL",
+        "eventid": 1104253,
+        "episodeid": 6,
+        "eventname": "",
+        "glide": "",
+        "name": "Flood in Indonesia",
+        "description": "Flood in Indonesia",
+        "htmldescription": "Green Flood in Indonesia from: 24 Oct 2026 01 to: 21 Nov 2026 01.",
+        "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
+        "iconoverall": null,
+        "url": {
+          "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=FL&eventid=1104253&episodeid=6",
+          "report": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=6&eventtype=FL",
+          "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=FL&eventid=1104253"
+        },
+        "alertlevel": "Green",
+        "alertscore": 1,
+        "episodealertlevel": "Green",
+        "episodealertscore": 0.5,
+        "istemporary": "false",
+        "iscurrent": "true",
+        "country": "Indonesia",
+        "fromdate": "2026-10-24T01:00:00",
+        "todate": "2026-11-21T01:00:00",
+        "datemodified": "2026-11-21T23:06:47",
+        "iso3": "IDN",
+        "source": "GLOFAS",
+        "sourceid": "a49cb892-cba5-4deb-a7c4-93c51c89f14f",
+        "polygondate": "2026-10-30T01:00:00",
+        "polygonlabel": "Affected area",
+        "affectedcountries": [
+          {
+            "iso2": "ID",
+            "iso3": "IDN",
+            "countryname": "Indonesia"
+          }
+        ],
+        "severitydata": {
+          "severity": 0.0,
+          "severitytext": "Magnitude 0 ",
+          "severityunit": ""
+        },
+        "Class": "Point_Affected",
+        "iconeventlink": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png",
+        "iconitemlink": "https://www.gdacs.org/images/gdacs_icons/maps/Green/FL.png"
+      }
+    }
+  ]
+}

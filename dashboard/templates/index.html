@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Drishti Sense - First-Warning Dashboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #0e1420; color: #e8edf5; }
+    header { padding: 18px 28px; background: #131b2c; border-bottom: 1px solid #223; }
+    h1 { margin: 0; font-size: 20px; } h1 span { color: #ffb347; }
+    main { display: grid; grid-template-columns: 340px 1fr; gap: 18px; padding: 18px 28px; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { padding: 10px 12px; margin-bottom: 8px; background: #16203180; border-radius: 8px; font-size: 14px; }
+    a { color: #7fb2ff; text-decoration: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #223; }
+    .tag { padding: 1px 8px; border-radius: 10px; font-size: 12px; }
+    .Red { background: #6b1d1d; } .Orange { background: #7a4a12; } .Green { background: #1d5a2a; }
+    .muted { color: #8fa0b8; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Drishti <span>Sense</span> - first-warning disaster SITREPs <span class="muted">offline replay + live watch</span></h1>
+  </header>
+  <main>
+    <section>
+      <h2>Latest SITREPs</h2>
+      <ul>
+        {% for r in reports %}
+        <li><a href="/report/{{ r }}">{{ r }}</a></li>
+        {% else %}
+        <li class="muted">No SITREPs yet - run: python -m drishti_sense.cli replay --input data/sample_events/gdacs_flood_sample.json</li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section>
+      <h2>Processed events</h2>
+      <table>
+        <tr><th>Alert</th><th>Type</th><th>Event</th><th>Area</th><th>Onset</th></tr>
+        {% for e in events %}
+        <tr>
+          <td><span class="tag {{ e.alert_level }}">{{ e.alert_level or '-' }}</span></td>
+          <td>{{ e.event_type }}</td>
+          <td>{{ e.title[:60] }}</td>
+          <td>{{ e.country or '-' }}</td>
+          <td class="muted">{{ e.started_at or '-' }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </section>
+  </main>
+</body>
+</html>

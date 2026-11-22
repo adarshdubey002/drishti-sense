@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drishti-sense"
+version = "0.1.0"
+description = "First-warning disaster SITREP agent - GDACS/USGS/FIRMS alerts to bilingual situation reports with maps, offline-replayable."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Adarsh Dubey" }]
+keywords = ["disaster-management", "agents", "gdacs", "situational-awareness", "geoai"]
+dependencies = [
+    "requests>=2.31",
+    "folium>=0.15",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+dashboard = ["flask>=3.0"]
+
+[project.scripts]
+drishti = "drishti_sense.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
