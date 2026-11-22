@@ -233,4 +233,23 @@ def calculate_priority(event: DisasterEvent) -> int:
     if event.severity_text:
         score += 10
 
-    return min(score, 100)        
+    return min(score, 100)      
+def rank_events(events: list[DisasterEvent]) -> list[DisasterEvent]:
+    """Sort disaster events from highest to lowest priority."""
+
+    return sorted(
+        events,
+        key=calculate_priority,
+        reverse=True,
+    )  
+def classify_priority(score: int) -> str:
+    """Convert a numerical priority score into a risk category."""
+
+    if score >= 61:
+        return "Critical"
+    elif score >= 41:
+        return "High"
+    elif score >= 21:
+        return "Moderate"
+    else:
+        return "Low"

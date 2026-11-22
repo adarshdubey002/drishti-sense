@@ -1,4 +1,4 @@
-from drishti_sense.models import DisasterEvent, calculate_priority
+from drishti_sense.models import DisasterEvent, calculate_priority, classify_priority
 
 
 def test_disaster_event_creation():
@@ -79,3 +79,8 @@ def test_priority_score_is_bounded():
     score = calculate_priority(event)
 
     assert 0 <= score <= 100
+def test_classify_priority():
+    assert classify_priority(10) == "Low"
+    assert classify_priority(30) == "Moderate"
+    assert classify_priority(50) == "High"
+    assert classify_priority(75) == "Critical"
