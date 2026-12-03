@@ -64,11 +64,11 @@ Open the file in any browser; it renders correctly even though it was produced f
 ## Priority score
 
 ```
-calculate_priority(event) = 30
+calculate_priority(event) = 40
   alert_level=Green     -> +5
   event_type=FL         -> +25
-  severity_text present -> +0  (Magnitude 0, no bonus)
-classify_priority(30)   -> "Moderate"
+  severity_text present -> +10
+classify_priority(40)   -> "Moderate"
 ```
 
 A transparent, auditable score — no opaque ML in the ranking path.
