@@ -4,7 +4,7 @@
 > [`drishti-sense`](https://github.com/adarshdubey002/drishti-sense) (alerts → SITREPs) · `drishti-flood` (foundation-model flood mapping) · `drishti-damage` (damage-assessment benchmark) · `drishti-pipeline` (end-to-end flagship)
 
 <p align="center">
-  <strong>An agent that watches global disaster alert feeds and, within minutes of a new event, produces a structured bilingual (English/Hindi) first-hour situation report with an interactive map. No human analyst needed for the first pass.</strong>
+  <strong>An agent that watches global disaster alert feeds and, within minutes of a new event, produces a structured bilingual (English/Hindi) first-hour situation report with an interactive map. Designed to accelerate the first pass for human review; it does not replace official warnings or trained responders.</strong>
 </p>
 
 <p align="center">
@@ -19,25 +19,11 @@
 
 ## What it produces
 
-### Situation map (folium, rendered offline from a real GDACS flood alert)
+### Situation map, bilingual SITREP, and dashboard
 
-<p align="center">
-  <img src="assets/sitrep_map.png" alt="drishti-sense situation map for a flood in Brazil" width="720">
-</p>
+The replay command generates an interactive Folium map (`.html`) and a bilingual Markdown situation report (`.md`). The optional Flask dashboard lists generated reports and processed events.
 
-### First-hour SITREP (bilingual, deterministic template + optional LLM polish)
-
-<p align="center">
-  <img src="assets/sitrep_report.png" alt="Sample first-hour SITREP in English with Hindi headline" width="520">
-</p>
-
-### Flask dashboard (live watch + replayed SITREPs)
-
-<p align="center">
-  <img src="assets/dashboard_preview.png" alt="Drishti Sense mini-dashboard" width="720">
-</p>
-
-A full working sample SITREP is in [`docs/sample_sitrep.md`](docs/sample_sitrep.md) — that file is real output from `python -m drishti_sense.cli replay --input data/sample_events/gdacs_flood_sample.json`, not a hand-written mock.
+A documented sample report is available in [`docs/sample_sitrep.md`](docs/sample_sitrep.md). It is a representative replay output; rerun the command to generate fresh timestamps and artifacts locally.
 
 ---
 
@@ -159,7 +145,7 @@ Copy `.env.example` → `.env`. Everything is optional:
 
 ## Status
 
-**Working:** GDACS + USGS feeds · offline replay · SITREP template (EN/HI) · folium maps · Telegram delivery · Flask dashboard · offline pytest suite · priority scoring.
+**Implemented (prototype):** GDACS + USGS feed clients · optional NASA FIRMS client · offline replay · EN/HI SITREP template · Folium maps · optional Telegram delivery · Flask dashboard · pytest suite · transparent priority scoring.
 
 **In progress:** FIRMS confidence filtering polish · footprint rendering.
 
@@ -171,10 +157,10 @@ Copy `.env.example` → `.env`. Everything is optional:
 pytest -q
 ```
 
-The suite runs entirely offline against bundled real GDACS/USGS fixtures — no network, no keys, no flakiness.
+The intended test suite uses bundled GDACS/USGS fixtures and should run without live feed credentials. Run it locally and check the CI result before treating a release as verified.
 
 ---
 
 Built by **Adarsh Dubey** — B.Tech CSE (Blockchain), Samrat Ashok Technological Institute, Vidisha (MP), India.
 
-Currently exploring remote-sensing and bushfire-risk research as a next layer on top of this alert-driven foundation. Feedback welcome via Issues.
+This is an evolving research prototype. Feedback, reproducible bug reports, and contributions are welcome via Issues.
