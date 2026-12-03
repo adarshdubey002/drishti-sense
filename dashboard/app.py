@@ -1,18 +1,10 @@
 """Drishti Sense mini-dashboard (Flask).
 
-Serves generated SITREPs and maps from the outputs directory:
-
-    cd drishti-sense
-    python dashboard/app.py            # http://localhost:5050
-
-Endpoints:
-    /              latest SITREP list
-    /report/<file> rendered SITREP markdown (as <pre> HTML)
-    /maps/<file>   situation map HTML
-    /api/events    JSON of all processed events
+Serves generated SITREPs and maps from the outputs directory.
 """
 from __future__ import annotations
 
+import html
 import json
 from pathlib import Path
 
@@ -31,9 +23,20 @@ def _map_dir() -> Path:
     return settings.output_dir / "maps"
 
 
+def _output_file(directory: Path, name: str) -> Path:
+    """Resolve a generated output by basename only; reject traversal attempts."""
+    if not name or name in {".", ".."} or Path(name).name != name:
+        abort(404)
+    root = directory.resolve()
+    candidate = (root / name).resolve()
+    if candidate.parent != root or not candidate.is_file():
+        abort(404)
+    return candidate
+
+
 @app.get("/")
 def index():
-    reports = sorted(_sitrep_dir().glob("*_*.md"), reverse=True)
+    reports = sorted(_sitrep_dir().glob("*.md"), reverse=True)
     events = []
     for event_file in sorted(_sitrep_dir().glob("*_event.json"), reverse=True):
         try:
@@ -49,17 +52,19 @@ def index():
 
 @app.get("/report/<name>")
 def report(name: str):
-    path = _sitrep_dir() / name
-    if not path.exists():
-        abort(404)
-    return f"<html><body><pre style='white-space:pre-wrap;font-size:15px'>{path.read_text(encoding='utf-8')}</pre></body></html>"
+    path = _output_file(_sitrep_dir(), name)
+    content = html.escape(path.read_text(encoding="utf-8"))
+    return (
+        "<!doctype html><html lang='en'><meta charset='utf-8'>"
+        "<title>Drishti Sense SITREP</title>"
+        "<body><pre style='white-space:pre-wrap;font-size:15px'>"
+        f"{content}</pre></body></html>"
+    )
 
 
 @app.get("/maps/<name>")
 def map_view(name: str):
-    path = _map_dir() / name
-    if not path.exists():
-        abort(404)
+    path = _output_file(_map_dir(), name)
     return path.read_text(encoding="utf-8")
 
 
@@ -75,4 +80,4 @@ def api_events():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5050, debug=True)
+    app.run(host="127.0.0.1", port=5050, debug=False)
