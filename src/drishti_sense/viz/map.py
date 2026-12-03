@@ -1,12 +1,11 @@
 """Folium-based situation map for an event.
 
-Renders: event point (colour-coded by alert level), an indicative radius ring,
-a popup with key facts and the official report link. The HTML file references
-OpenStreetMap tiles, so it looks right in any browser even when produced fully
-offline during a replay.
+The context ring is a visual aid, not a hazard footprint. External event text
+is escaped before being inserted into the generated HTML popup.
 """
 from __future__ import annotations
 
+import html
 from pathlib import Path
 
 import folium
@@ -20,9 +19,6 @@ ALERT_COLOURS = {
     "": "blue",
 }
 
-# Rough indicative ring radius (km) per event type - visual context only,
-# NOT a hazard footprint. Real footprints come from GDACS geometry or the
-# satellite pipeline.
 DEFAULT_RING_KM = {
     "EQ": 30.0,
     "FL": 40.0,
@@ -34,19 +30,32 @@ DEFAULT_RING_KM = {
 
 
 def render_event_map(event: DisasterEvent, out_path: Path) -> Path:
+    if not (-90 <= event.lat <= 90 and -180 <= event.lon <= 180):
+        raise ValueError(f"Invalid event coordinates: ({event.lat}, {event.lon})")
+
     colour = ALERT_COLOURS.get(event.alert_level, "blue")
     ring_km = DEFAULT_RING_KM.get(event.event_type, 25.0)
-
     fmap = folium.Map(location=[event.lat, event.lon], zoom_start=8, control_scale=True)
 
+    title = html.escape(str(event.title))
+    source = html.escape(str(event.source))
+    event_type = html.escape(str(event.event_type))
+    alert_level = html.escape(str(event.alert_level or "n/a"))
+    severity = html.escape(str(event.severity_text or "n/a"))
+    started_at = html.escape(str(event.started_at or "n/a"))
+    report_url = html.escape(str(event.report_url), quote=True)
+    report_link = (
+        f'<a href="{report_url}" target="_blank" rel="noopener noreferrer">Official report</a>'
+        if report_url.startswith(("https://", "http://")) else ""
+    )
     popup_html = f"""
     <div style="min-width:240px;font-family:sans-serif">
-      <b>{event.title}</b><br/>
-      Source: {event.source} &middot; Type: {event.event_type}<br/>
-      Alert: <span style="color:{colour}"><b>{event.alert_level or 'n/a'}</b></span><br/>
-      Severity: {event.severity_text or 'n/a'}<br/>
-      Onset: {event.started_at or 'n/a'}<br/>
-      {f'<a href="{event.report_url}" target="_blank">Official report</a>' if event.report_url else ''}
+      <b>{title}</b><br/>
+      Source: {source} &middot; Type: {event_type}<br/>
+      Alert: <span style="color:{colour}"><b>{alert_level}</b></span><br/>
+      Severity: {severity}<br/>
+      Onset: {started_at}<br/>
+      {report_link}
     </div>
     """
     folium.Marker(
