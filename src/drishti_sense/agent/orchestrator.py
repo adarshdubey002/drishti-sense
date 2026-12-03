@@ -91,12 +91,21 @@ class Orchestrator:
         events.extend(USGSClient().fetch())
         events.extend(FIRMSClient().fetch())
 
+        # Keep failed events eligible for retry: mark each event only after its
+        # complete report/map/notification pipeline has succeeded.
         new_events = [e for e in events if self.seen.is_new(e.key)]
-        for event in events:
+        results: list[PipelineResult] = []
+        for event in new_events:
+            try:
+                result = self.process_event(event, notify=notify)
+            except Exception:
+                logger.exception("Processing failed for %s; it will be retried", event.key)
+                continue
             self.seen.mark_seen(event.key, utc_now_iso())
+            results.append(result)
 
-        logger.info("Poll: %d events, %d new", len(events), len(new_events))
-        return [self.process_event(e, notify=notify) for e in new_events]
+        logger.info("Poll: %d events, %d new, %d processed", len(events), len(new_events), len(results))
+        return results
 
     def run_watch_loop(self, notify: bool = True) -> None:
         """Long-running loop. Ctrl-C to stop."""
