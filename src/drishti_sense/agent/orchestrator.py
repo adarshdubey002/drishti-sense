@@ -126,9 +126,13 @@ def _safe(key: str) -> str:
 def load_event_from_json(path: Path, pick: int = 0) -> DisasterEvent:
     """Load a DisasterEvent either from a serialized event JSON or a feed dump.
 
-    Supports two formats:
+    Supports three formats:
       * serialized DisasterEvent (has "external_id") - as written by process_event
-      * GDACS GeoJSON FeatureCollection/Feature (has "features"/"geometry")
+      * GDACS GeoJSON FeatureCollection/Feature (properties.eventtype, properties.eventid)
+      * USGS GeoJSON FeatureCollection/Feature (properties.mag, properties.place)
+
+    USGS and GDACS features are auto-detected and routed to the correct parser,
+    so the same ``--input`` flag works for both sample files.
     """
     data = json.loads(path.read_text(encoding="utf-8"))
 
@@ -138,19 +142,29 @@ def load_event_from_json(path: Path, pick: int = 0) -> DisasterEvent:
 
     if isinstance(data, dict) and "features" in data:
         feature = data["features"][pick]
-        from ..models import parse_gdacs_feature
-
-        event = parse_gdacs_feature(feature)
-        if event is None:
-            raise ValueError(f"Feature #{pick} in {path} has no usable coordinates")
-        return event
+        return _parse_geojson_feature(feature, path, pick)
 
     if isinstance(data, dict) and "geometry" in data:
-        from ..models import parse_gdacs_feature
-
-        event = parse_gdacs_feature(data)
-        if event is None:
-            raise ValueError(f"Feature in {path} has no usable coordinates")
-        return event
+        return _parse_geojson_feature(data, path, pick)
 
     raise ValueError(f"Unrecognised event JSON format in {path}")
+
+
+def _parse_geojson_feature(feature: dict, path: Path, pick: int = 0) -> DisasterEvent:
+    """Route a GeoJSON feature to the correct feed parser.
+
+    USGS earthquake features have ``mag`` and ``place`` in properties;
+    GDACS features have ``eventtype`` and ``eventid``. Routing correctly
+    avoids field-mapping bugs (e.g. USGS ``url`` is a string, GDACS ``url``
+    is a dict).
+    """
+    from ..models import parse_gdacs_feature, parse_usgs_feature
+
+    props = feature.get("properties", {}) or {}
+    if "mag" in props and "place" in props:
+        return parse_usgs_feature(feature)
+
+    event = parse_gdacs_feature(feature)
+    if event is None:
+        raise ValueError(f"Feature #{pick} in {path} has no usable coordinates")
+    return event
