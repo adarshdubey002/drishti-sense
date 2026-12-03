@@ -151,7 +151,13 @@ def parse_gdacs_feature(feature: dict[str, Any]) -> Optional[DisasterEvent]:
     if pair is None:
         return None
     lon, lat = pair
-    urls = props.get("url", {}) or {}
+    # GDACS 'url' is normally a dict with report/details/geometry keys.
+    # Defensive: tolerate string-typed url (some feeds/mocks use a plain URL).
+    urls = props.get("url", {})
+    if isinstance(urls, str):
+        urls = {"report": urls, "details": ""}
+    elif not isinstance(urls, dict):
+        urls = {}
     severity = props.get("severitydata", {}) or {}
     event_type = props.get("eventtype", "")
     event_id = props.get("eventid", "")
@@ -182,7 +188,7 @@ def parse_usgs_feature(feature: dict[str, Any]) -> DisasterEvent:
     coords = (geom.get("coordinates") or [0.0, 0.0, 0.0])[:3]
     mag = props.get("mag") or 0.0
     place = props.get("place", "") or ""
-    quake_id = props.get("id", "") or ""
+    quake_id = props.get("code") or props.get("id") or ""
     lat, lon = float(coords[1]), float(coords[0])
 
     return DisasterEvent(
