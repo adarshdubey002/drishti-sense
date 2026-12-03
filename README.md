@@ -10,7 +10,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-blue.svg">
-  <img alt="Status" src="https://img.shields.io/badge/status-working-green.svg">
+  <img alt="Status" src="https://img.shields.io/badge/status-research%20prototype-orange.svg">
   <img alt="Feeds" src="https://img.shields.io/badge/feeds-GDACS%20%7C%20USGS%20%7C%20NASA%20FIRMS-orange.svg">
   <img alt="Languages" src="https://img.shields.io/badge/bilingual-EN%20%2F%20HI-yellow.svg">
 </p>
@@ -29,7 +29,7 @@ A documented sample report is available in [`docs/sample_sitrep.md`](docs/sample
 
 ## Why this exists
 
-Disaster response loses its most valuable minutes between *an alert firing somewhere* and *a human writing a coherent first report*. Alert feeds are machine-readable; the first-hour report is still manual. `drishti-sense` closes that gap with an agent over free, public data — **no API keys required for the core demo**, and it runs **fully offline** against historical events (replay mode), which doubles as the test suite's live data.
+Disaster response loses its most valuable minutes between *an alert firing somewhere* and *a human writing a coherent first report*. Alert feeds are machine-readable; the first-hour report is still manual. `drishti-sense` closes that gap with an agent over free, public data — **no API keys required for the core demo**, and replay mode processes bundled historical events without calling live disaster or weather APIs. The generated Folium map uses OpenStreetMap tiles when viewed in a browser, so its basemap requires an internet connection.
 
 ## Architecture
 
@@ -71,7 +71,7 @@ pip install -e .
 python -m drishti_sense.cli replay --input data/sample_events/gdacs_flood_sample.json
 ```
 
-Open the printed `report.md` and `map.html`. That's the whole product loop — alert → enriched bilingual report → map — with **no keys, no LLM, no network**.
+Open the printed `report.md` and `map.html`. That's the core product loop — alert → bilingual report → map — with **no API keys, no LLM, and no live feed/weather calls during replay**. OpenStreetMap tiles in the map require internet access.
 
 ```bash
 # 2. See what's happening right now across all feeds (network needed)
