@@ -185,11 +185,21 @@ def parse_usgs_feature(feature: dict[str, Any]) -> DisasterEvent:
     """Convert one USGS earthquake GeoJSON Feature into a DisasterEvent."""
     props = feature.get("properties", {}) or {}
     geom = feature.get("geometry", {}) or {}
-    coords = (geom.get("coordinates") or [0.0, 0.0, 0.0])[:3]
-    mag = props.get("mag") or 0.0
+    coords = geom.get("coordinates")
+    if not isinstance(coords, (list, tuple)) or len(coords) < 2:
+        raise ValueError("USGS feature is missing valid longitude/latitude coordinates")
+    try:
+        lon, lat = float(coords[0]), float(coords[1])
+        depth = float(coords[2]) if len(coords) > 2 and coords[2] is not None else 0.0
+        mag = float(props.get("mag") or 0.0)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("USGS feature contains non-numeric magnitude or coordinates") from exc
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        raise ValueError(f"USGS feature coordinates out of range: ({lat}, {lon})")
     place = props.get("place", "") or ""
-    quake_id = props.get("code") or props.get("id") or ""
-    lat, lon = float(coords[1]), float(coords[0])
+    quake_id = props.get("code") or props.get("id") or feature.get("id") or ""
+    if not quake_id:
+        raise ValueError("USGS feature is missing a stable event identifier")
 
     return DisasterEvent(
         source="usgs",
@@ -200,7 +210,7 @@ def parse_usgs_feature(feature: dict[str, Any]) -> DisasterEvent:
         lat=lat,
         lon=lon,
         alert_level=(props.get("alert", "") or "").capitalize(),  # USGS: green/yellow/orange/red
-        severity_text=f"Magnitude {mag:.1f}, depth {coords[2]:.0f} km",
+        severity_text=f"Magnitude {mag:.1f}, depth {depth:.0f} km",
         started_at=datetime.fromtimestamp(
             (props.get("time") or 0) / 1000, tz=timezone.utc
         ).strftime("%Y-%m-%dT%H:%M:%SZ")
